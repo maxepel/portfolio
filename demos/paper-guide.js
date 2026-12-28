@@ -76,6 +76,7 @@ const PROJECTS = [
   { key: 'content-finder', frame: '#content-finder .demo .frame' },
   { key: 'canvas-widget', frame: '#canvas-widget .demo .frame' },
   { key: 'node-maps', frame: '#node-maps .demo .frame' },
+  { key: 'crossed-wands', frame: '#crossed-wands .wand-media .banner' },
   { key: 'disney', frame: '#disney .demo.banner' }
 ];
 const IDLE_QUIPS = ['Yes, I do all my own stunts. The benefits are terrible.', 'I’ve found my purpose. Apparently it’s standing here.', 'Another visitor. I’ll alert absolutely no one.', 'My entire workout is cardio and line dancing.', 'I tried thinking outside the box. Fell off the page.', 'Please don’t erase my good side. I only have two dimensions.'];
@@ -84,6 +85,7 @@ const PRAISE = {
   'content-finder': ['Metadata. Even your pictures have a more detailed résumé than I do.', 'Apparently “the one I’m thinking of” is still too vague.', 'I typed “handsome” and it found a picture of me. Smart tool.', 'No more IMG_4032_final_FINAL.jpg. Bless this thing.', 'It found a sea lion in two seconds. I’ve been looking for my eraser for years.'],
   'canvas-widget': ['Five themes. None of them changes the deadline.', 'The assignments are sorted. We can’t have disorganized procrastination.', 'A ring chart. Your unfinished work deserved a logo.', 'Drop the lowest grade. Finally, a feature that understands negotiation.', 'All your assignments in one place. Now you can avoid them efficiently.', 'It calculates the grade you need. Earning it is apparently your department.', 'Every assignment in one tab. Now someone just has to do them.', 'Five themes and not one is pencil grey? I’ll allow it.'],
   'node-maps': ['You connect two nodes and it’s worldbuilding. I connect two pins and it’s a safety concern.', 'A sound-effects node. Somewhere to file the dramatic sighing.', 'A whole dungeon on one map, and I’d still get lost.', 'Can I be a node? I’d make a great side quest.', 'Claude drafts the nodes you skip? I want that for my homework.'],
+  'crossed-wands': ['A wand duel. I’d join, but someone already drew me without one.', 'Swish and flick. I’ve been practicing with a pencil shaving.'],
   'disney': ['The happiest place on Earth. I assume my invitation is in the next patch.', 'My application to be a load-bearing character was declined.', 'I could be a cast member. I’m already excellent at standing in one spot.', 'Max built an entire theme park. I’m still waiting on a chair.', 'I asked for a park map. Max appears to have misunderstood the scope.', 'Man, I love Disneyland. I wish I was there!', 'A whole park made of paper? Finally, my people.', 'Save me a spot on Main Street. I’m very flat, I won’t take up much room.']
 };
 // Once, a while after the tour, he asks for a cape and waits. A triangle drawn for him becomes one:

@@ -19,6 +19,7 @@
 [data-accent="finder"] { --accent: #d63838; --accent2: #e0a800; }
 [data-accent="widget"] { --accent: #2f5fd0; --accent2: #7fb0ff; }
 [data-accent="nodes"]  { --accent: #34845b; --accent2: #f2c230; }
+[data-accent="wands"] { --accent: #6d4bb8; --accent2: #c9b6f2; }
 [data-accent="disney"] { --accent: #c2661f; --accent2: #f0b866; }
 
 * { box-sizing: border-box; }
@@ -58,6 +59,7 @@ button { font: inherit; color: inherit; }
 .nav-links a[data-link="content-finder"], .project[data-accent="finder"] { --link-accent: #d63838; }
 .nav-links a[data-link="canvas-widget"], .project[data-accent="widget"] { --link-accent: #2f5fd0; }
 .nav-links a[data-link="disney"], .project[data-accent="disney"] { --link-accent: #FF6EA0; }
+.nav-links a[data-link="crossed-wands"], .project[data-accent="wands"] { --link-accent: #7a4fc4; }
 .nav-links a[data-link="node-maps"], .project[data-accent="nodes"] { --link-accent: #34845b; }
 
 /* A pair of pencil notes in the bottom corner; music starts only on request. */
@@ -252,8 +254,11 @@ button { font: inherit; color: inherit; }
 .finder-grid i:nth-child(3n) { background: linear-gradient(150deg, hsl(var(--h) 70% 64%), hsl(var(--h) 72% 38%)); }
 
 /* ── Disney banner: full-width screenshot with a pink Download button ── */
-.project.disney { grid-template-columns: minmax(0, 1fr); align-items: start; min-height: 0; gap: 40px; }
-.disney .desc { max-width: 640px; }
+.project.disney, .project.wizard { grid-template-columns: minmax(0, 1fr); align-items: start; min-height: 0; gap: 40px; }
+.wand-media { display: grid; gap: 28px; min-width: 0; }
+.wizard .banner video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.wizard .spell-sheet img { min-height: 0; }
+.disney .desc, .wizard .desc { max-width: 640px; }
 .banner { position: relative; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); background: #cfd8ee; }
 .banner img { display: block; width: 100%; height: auto; min-height: 260px; object-fit: cover; object-position: 50% 40%; }
 /* Download: a gilded pink pill in a storybook serif. It floats, shimmers, and throws pixie dust. */

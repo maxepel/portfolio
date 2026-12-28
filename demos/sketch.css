@@ -134,7 +134,7 @@ body.paper-play {
   .paper-play .chips dt { font-size: 26.4px; }
   .paper-play .chips span.brand-language { font-size: 14px; }
   .paper-play .paper-intro h1 { font-size: 52px; }
-  .paper-play .nav-links a { font-size: clamp(14px, 4.4vw, 18px); }
+  .paper-play .nav-links a { font-size: clamp(12px, 3.7vw, 18px); }
   .paper-play .desc h2 { font-size: 38px; }
   .paper-play .paper-tray button { font-size: 13px; }
   .paper-play .paper-tray .paper-divider { width: 1.5px; height: 28px; rotate: 4deg; }

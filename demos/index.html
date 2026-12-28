@@ -5,10 +5,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2710%27 fill=%27%23faf8f1%27/%3E%3Cpath d=%27M9 46h46M9 54h46%27 stroke=%27%23c5d6e4%27 stroke-width=%272%27/%3E%3Ctext x=%2712%27 y=%2743%27 font-size=%2741%27 font-family=%27cursive%27 font-weight=%27bold%27 fill=%27%23151515%27%3EM%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Max's Portfolio</title>
-<meta name="description" content="Max's projects: Content Finder, Canvas Widget, Questboard, and Disney, each with something you can try.">
-<link rel="stylesheet" href="shell.css?v=medium-plus-15-next-deadlines-9&amp;quiet=1&amp;native-cursors=1&amp;wrap=1&amp;pages=1&amp;dj=2&amp;notes=3">
+<meta name="description" content="Max's projects: Content Finder, Canvas Widget, Questboard, Crossed Wands, and Disney.">
+<link rel="stylesheet" href="shell.css?wands=4&amp;v=medium-plus-15-next-deadlines-9&amp;quiet=1&amp;native-cursors=1&amp;wrap=1&amp;pages=1&amp;dj=2&amp;notes=3">
 <link rel="stylesheet" href="paper-play.css?logos=3">
-<link rel="stylesheet" href="sketch.css?v=project-description-format-23&amp;stickothy=1&amp;wrap=1&amp;pages=1&amp;logos=4">
+<link rel="stylesheet" href="sketch.css?wands=1&amp;v=project-description-format-23&amp;stickothy=1&amp;wrap=1&amp;pages=1&amp;logos=4">
 <!-- The playground's modules import each other three levels deep; fetch them all up front. -->
 <link rel="modulepreload" href="paper-play.js?gap=20&amp;tour=14&amp;walk-frequency=1&amp;climb-fall=1&amp;description-wrap=1&amp;pin-visibility=1&amp;pin-highlight=1&amp;polish=6&amp;stickothy=1&amp;recognition=1&amp;quiet=1&amp;native-cursors=1&amp;wrap=1&amp;pages=1&amp;dj=2&amp;notes=3&amp;bubble-anchor=1">
 <link rel="modulepreload" href="paper-physics.js">
@@ -20,7 +20,7 @@
 <link rel="preload" href="paper-guide.css?tools-tour=8&amp;wrap=1&amp;pages=1&amp;dj=2&amp;notes=3" as="style">
 <link rel="preload" href="assets/fonts/Caveat-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="curiosity-header.css?v=23">
-<link rel="stylesheet" href="project-focus.css?v=39">
+<link rel="stylesheet" href="project-focus.css?v=41">
 </head>
 <body id="top" data-project-focus="true">
 
@@ -30,6 +30,7 @@
     <a href="#content-finder" data-link="content-finder">Content Finder</a>
     <a href="#canvas-widget" data-link="canvas-widget">Canvas Widget</a>
     <a href="#node-maps" data-link="node-maps">Questboard</a>
+    <a href="#crossed-wands" data-link="crossed-wands">Crossed Wands</a>
     <a href="#disney" data-link="disney">Disney</a>
   </nav>
 </header>
@@ -152,7 +153,46 @@
       </dl>
   </section>
 
-  <!-- 4 · Disney -->
+  <!-- 4 · Crossed Wands -->
+  <section class="project wizard" id="crossed-wands" data-month="Dec" data-accent="wands">
+    <div class="desc">
+      <h2 class="title">Crossed Wands</h2>
+      <div class="project-text">
+      <p class="lead">A Harry Potter duelling game I made just for fun, in a few hours. Two players face off in the Great Hall and trade spells like Stupefy and Expelliarmus until one of them falls.</p>
+      <div class="project-notes">
+        <aside class="project-note">
+          <h3>Designing the duel</h3>
+          <p>I wanted to make a duelling game where it felt like you were really casting spells, so I started with the motion controls. Once those felt good, I built the game around them with more spells, health and mana, a practice room, computer rivals and a tournament bracket for group play. The look took a few tries before I landed on a storybook style, then I refined it round by round.</p>
+        </aside>
+        <aside class="project-note">
+          <h3>From laptop to TV</h3>
+          <p>I built this game for playing in a large group, which meant it had to show up well on a big screen. It runs from a laptop, so it’s portable and can be connected to any display, even if the laptop isn’t a powerful one. The graphics, art and animations were all designed with that in mind, and the painted result feels right at home for a world that started in books.</p>
+        </aside>
+        <aside class="project-note">
+          <h3>Your arm is the controller</h3>
+          <p>A phone or a Joy-Con becomes your wand, and it buzzes with whatever happens to your duelist.</p>
+        </aside>
+        <aside class="project-note">
+          <h3>When unleashes collide</h3>
+          <p>Each Hogwarts house has an animal you can unleash. If both go at once, they lock into a tug of war, and you keep swinging to push it into your rival.</p>
+        </aside>
+      </div>
+      </div>
+    </div>
+    <div class="demo wand-media">
+    <div class="banner">
+      <video src="assets/crossed-wands-duel.mp4?v=8" poster="assets/crossed-wands-poster.jpg?v=8" width="1920" height="1080" muted loop playsinline controls preload="none" data-inview aria-label="A wand duel: big spells, a shield that throws one back, and two unleashed animals clashing"></video>
+    </div>
+      <div class="banner spell-sheet">
+      <a href="assets/crossed-wands-spells.jpg?v=4" target="_blank" rel="noopener" aria-label="Open the spell and controls list at full size"><img src="assets/crossed-wands-spells.jpg?v=4" width="1920" height="1080" alt="The game’s controls screen: every spell with the shape you draw to cast it" loading="lazy" decoding="async"></a>
+    </div>
+    </div>
+      <dl class="chips">
+        <div><dt>Built with</dt><dd><span class="brand-logo" data-ai="claude" title="Claude"><img src="assets/logos/pencil-transparent/web/claude.webp" alt="Claude" width="44" height="44" loading="lazy"></span><span class="brand-logo" title="Godot"><img src="assets/logos/pencil-transparent/web/godot.webp" alt="Godot" width="36" height="36" loading="lazy"></span><span class="brand-logo" title="GDScript"><img src="assets/logos/pencil-transparent/web/gdscript.webp" alt="GDScript" width="58" height="58" loading="lazy"></span><span class="brand-logo" title="JavaScript"><img src="assets/logos/pencil-transparent/web/javascript.webp" alt="JavaScript" width="36" height="36" loading="lazy"></span><span class="brand-logo" title="HTML"><img src="assets/logos/pencil-transparent/web/html.webp" alt="HTML" width="36" height="36" loading="lazy"></span></dd></div>
+      </dl>
+  </section>
+
+  <!-- 5 · Disney -->
   <section class="project disney" id="disney" data-month="Oct" data-accent="disney">
     <div class="desc">
       <h2 class="title">Disneyland Papercraft</h2>
@@ -197,7 +237,7 @@
 
 
 
-<script src="shell.js?v=download-help-28"></script>
+<script src="shell.js?wands=1&amp;v=download-help-28"></script>
 
 <script src="music.js?v=dj-2" defer></script>
 <script type="module" src="paper-play.js?gap=20&amp;tour=14&amp;walk-frequency=1&amp;climb-fall=1&amp;description-wrap=1&amp;pin-visibility=1&amp;pin-highlight=1&amp;polish=6&amp;stickothy=1&amp;recognition=1&amp;quiet=1&amp;native-cursors=1&amp;wrap=1&amp;pages=1&amp;dj=2&amp;notes=3&amp;bubble-anchor=1"></script>

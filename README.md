@@ -1,8 +1,7 @@
 # Portfolio
 
-A static portfolio page for four projects: Content Finder, Canvas Widget,
-Questboard (Node Maps), and Disneyland Papercraft. Each one has something you
-can try on the page.
+A static portfolio page for five projects: Content Finder, Canvas Widget,
+Questboard (Node Maps), Crossed Wands, and Disneyland Papercraft.
 
 **Live page:** https://maxepel.github.io/portfolio/
 

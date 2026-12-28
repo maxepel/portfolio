@@ -240,6 +240,13 @@ body[data-project-focus].paper-play .project-status { margin: 0 0 var(--paper-li
   body[data-project-focus].paper-play #canvas-widget .chips { margin-top: calc(-1 * var(--paper-line-height)); }
   body[data-project-focus].paper-play #node-maps > .chips { margin-top: calc(3 * var(--paper-line-height)); }
 
+  /* Crossed Wands: the text down the left, the footage and spell list beside it. */
+  body[data-project-focus].paper-play #crossed-wands { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: clamp(32px, 5vw, 72px); }
+  body[data-project-focus].paper-play #crossed-wands .title { grid-column: 1 / -1; }
+  body[data-project-focus].paper-play #crossed-wands .project-text { grid-column: 1; grid-row: 2; column-count: 1; }
+  body[data-project-focus].paper-play #crossed-wands > .demo { grid-column: 2; grid-row: 2; margin-top: 0; }
+  body[data-project-focus].paper-play #crossed-wands > .chips { grid-column: 1 / -1; grid-row: 3; }
+
   /* Questboard: a tall, narrow map beside all of the text, as high as the three text blocks. */
   body[data-project-focus].paper-play #node-maps { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 72px); }
   body[data-project-focus].paper-play #node-maps .title { grid-column: 1 / -1; }
@@ -266,6 +273,14 @@ body[data-project-focus].paper-play .project-status { margin: 0 0 var(--paper-li
   body[data-project-focus].paper-play #canvas-widget > .demo { grid-column: 1; grid-row: auto; }
   body[data-project-focus].paper-play #canvas-widget > .demo { margin-top: calc(2 * var(--paper-line-height)); translate: none; }
   body[data-project-focus].paper-play #canvas-widget .chips { margin-top: var(--paper-line-height); }
+}
+
+/* Too narrow for two columns: the footage goes back under the text. */
+@media (min-width: 761px) and (max-width: 899px) {
+  body[data-project-focus].paper-play #crossed-wands { grid-template-columns: minmax(0, 1fr); }
+  body[data-project-focus].paper-play #crossed-wands :is(.title, .project-text),
+  body[data-project-focus].paper-play #crossed-wands > :is(.demo, .chips) { grid-column: 1; grid-row: auto; }
+  body[data-project-focus].paper-play #crossed-wands > .demo { margin-top: var(--paper-line-height); }
 }
 
 @media (max-width: 760px) {

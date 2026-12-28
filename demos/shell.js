@@ -11,6 +11,13 @@
   const rv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: 0.12 });
   document.querySelectorAll('.rv').forEach((el) => rv.observe(el));
 
+  // Game footage plays only while it is on screen, and not by itself for reduced motion.
+  const clips = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) e.target.pause();
+    else if (!reduced.matches) e.target.play().catch(() => {});
+  }), { threshold: 0.4 });
+  document.querySelectorAll('video[data-inview]').forEach((v) => clips.observe(v));
+
   const sections = [...document.querySelectorAll('.project')];
   const links = new Map([...document.querySelectorAll('[data-link]')].map((a) => [a.dataset.link, a]));
   const dots = new Map([...document.querySelectorAll('[data-dot]')].map((d) => [d.dataset.dot, d]));
