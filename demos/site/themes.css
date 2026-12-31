@@ -271,7 +271,7 @@ body:has(.map.full) .paper-tools{display:none}
 
 /* Disneyland Papercraft: the park itself runs edge to edge between a paper sky and a paper lawn */
 .disney .surface{background:#c4dae8;overflow:clip} /* or the tall lawn stretches the page past its end */
-.disney .surface::before{z-index:-3;height:620px;background:url(art/disney-sky.svg) center top/2400px 620px no-repeat}
+.disney .surface::before{z-index:-3;height:620px;background:url(art/disney-sky.svg?v=2) center top/2400px 620px no-repeat}
 .disney .show .rough{z-index:-2;width:100vw;margin:0 0 0 calc(50% - 50vw);border:0;pointer-events:none}
 .disney .show .rough::before,.disney .show .rough::after{display:none}
 .disney .show img{height:clamp(300px,42vw,680px);object-fit:cover;background:none;-webkit-mask:linear-gradient(transparent,#000 100px);mask:linear-gradient(transparent,#000 100px)}
