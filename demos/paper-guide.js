@@ -59,7 +59,7 @@ const INTRO = [
     wait: 'string', prompt: pins => pins ? 'Your turn: click the circled pin on my string, then click empty paper to tie on a new one.' : 'Your turn: place a pin, click it, then place another to connect them.',
     done: 'String! I can walk that too, and bounce on it.' },
   { tool: 'undo', title: 'Undo',
-    lines: ['Undo takes back your last change. Click this arrow, or press Ctrl / Cmd + Z.'] },
+    lines: ['Undo takes back your last change. Click this arrow.'] },
   { tool: 'clear', title: 'Clear',
     lines: ['Clear removes every pencil mark, pin, and string. Want them back? Click Undo. That’s the tools covered!'] }
 ];
@@ -108,10 +108,10 @@ const ERASED = ['Hey! I’m not a mistake!', 'Careful, that’s my good leg.', '
 const LIFTED = ['Finally. A higher power with no plan.', 'Whee!', 'Whoa, put me down!', 'Where are we going?', 'I can see my ledge from here!'];
 const TIPS = {
   browse: ['Browse', 'Scroll and click the page as normal, with the usual pointer. Use your mouse to carry Stickothy around, and click him to interact with him.Grab a string to twang it. Press V or Esc to come back here from any tool.'],
-  pencil: ['Pencil', 'Drag to draw, click for a dot. Stickothy walks on your lines and recognizes drawings like a heart, star, house or cat, plus words in capitals like HI or HELLO. For other writing, click Stickothy and choose Read my writing. Shortcut: D.'],
-  eraser: ['Eraser', 'Drag over a line to rub it out. Undo brings it back. Shortcut: E.'],
-  pins: ['Pin', 'Place a pin, click it, then place another to connect them. Drag a pin to tighten the string. Shortcut: T.'],
-  undo: ['Undo', 'Steps back one change, including a Clear. Ctrl or Cmd + Z does the same.'],
+  pencil: ['Pencil', 'Drag to draw, click for a dot. Stickothy walks on your lines and recognizes drawings like a heart, star, house or cat, plus words in capitals like HI or HELLO. For other writing, click Stickothy and choose Read my writing.'],
+  eraser: ['Eraser', 'Drag over a line to rub it out. Undo brings it back.'],
+  pins: ['Pin', 'Place a pin, click it, then place another to connect them. Drag a pin to tighten the string.'],
+  undo: ['Undo', 'Steps back one change, including a Clear.'],
   clear: ['Clear', 'Wipes every line and pin from the page. You can undo it.']
 };
 

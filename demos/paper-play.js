@@ -80,12 +80,12 @@ import { createGuide } from './paper-guide.js?gap=20&tour=12&pin-visibility=1&wa
   tools.className = 'paper-tools';
   tools.setAttribute('aria-label', 'Play with the page');
   tools.innerHTML = `<div id="paper-tool-panel" class="paper-tool-panel"><div class="paper-tray" role="toolbar" aria-label="Drawing and string course tools">
-    <span class="paper-tool"><button type="button" data-paper-tool="browse" aria-pressed="true" title="Browse projects (V or Escape)">${svg('browse')}<span>Browse</span></button>${help('browse', 'Browse')}</span>
-    <span class="paper-tool"><button type="button" data-paper-tool="pencil" aria-pressed="false" title="Draw with pencil (D)">${svg('pencil')}<span>Pencil</span></button>${help('pencil', 'Pencil')}</span>
-    <span class="paper-tool"><button type="button" data-paper-tool="eraser" aria-pressed="false" title="Erase pencil marks (E)">${svg('eraser')}<span>Eraser</span></button>${help('eraser', 'Eraser')}</span>
-    <span class="paper-tool"><button type="button" data-paper-tool="pins" aria-pressed="false" title="Place a pin; click it first, then place another pin to tie string (T)">${svg('pins')}<span>Pin</span></button>${help('pins', 'Pin')}</span>
+    <span class="paper-tool"><button type="button" data-paper-tool="browse" aria-pressed="true" title="Browse projects">${svg('browse')}<span>Browse</span></button>${help('browse', 'Browse')}</span>
+    <span class="paper-tool"><button type="button" data-paper-tool="pencil" aria-pressed="false" title="Draw with pencil">${svg('pencil')}<span>Pencil</span></button>${help('pencil', 'Pencil')}</span>
+    <span class="paper-tool"><button type="button" data-paper-tool="eraser" aria-pressed="false" title="Erase pencil marks">${svg('eraser')}<span>Eraser</span></button>${help('eraser', 'Eraser')}</span>
+    <span class="paper-tool"><button type="button" data-paper-tool="pins" aria-pressed="false" title="Place a pin; click it first, then place another pin to tie string">${svg('pins')}<span>Pin</span></button>${help('pins', 'Pin')}</span>
     <span class="paper-divider" aria-hidden="true"></span>
-    <span class="paper-tool"><button type="button" data-paper-action="undo" disabled title="Undo (Ctrl/Cmd + Z)">${svg('undo')}<span>Undo</span></button>${help('undo', 'Undo')}</span>
+    <span class="paper-tool"><button type="button" data-paper-action="undo" disabled title="Undo">${svg('undo')}<span>Undo</span></button>${help('undo', 'Undo')}</span>
     <span class="paper-tool"><button type="button" data-paper-action="clear" title="Clear all marks and pins (you can undo)">${svg('clear')}<span>Clear</span></button>${help('clear', 'Clear')}</span>
   </div><p class="paper-hint" role="status" aria-live="polite"></p></div>`;
   document.body.append(tools);
@@ -493,11 +493,7 @@ import { createGuide } from './paper-guide.js?gap=20&tour=12&pin-visibility=1&wa
   }
   addEventListener('keydown', e => {
     if (e.target.closest('input,textarea,select,[contenteditable="true"]') || document.body.classList.contains('no-scroll')) return;
-    const key = e.key.toLowerCase();
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) { e.preventDefault(); action('undo'); return; }
-    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-    const next = { d: 'pencil', e: 'eraser', t: 'pins', v: 'browse', escape: 'browse' }[key];
-    if (next) { selectTool(next); if (key === 'escape') setBox(false); }
+    if (e.key === 'Escape') { selectTool('browse'); setBox(false); }
   });
 
   // The document span the canvases currently cover; anything outside is skipped.
