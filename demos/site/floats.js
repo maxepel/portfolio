@@ -10,9 +10,10 @@
   const DRIFT = 6, TOSS = 260, TILT = 30;           // px a second at rest, the fastest a throw can go, degrees
   // where each sits in its column of 180 x 900: x, y, turn, size
   const SPOTS = [[2, 8, -10, .82], [34, 164, 7, .86], [2, 342, 6, .82], [34, 506, -12, .76], [2, 726, 9, .8],
-    [34, 22, 8, .8], [2, 162, -9, .9], [34, 342, -7, .86], [2, 510, 11, .76], [34, 736, 6, .86]];
+    [34, 22, 8, .8], [2, 160, -9, .9], [34, 440, -7, .86], [2, 600, 11, .76], [34, 760, 6, .86],
+    [8, 296, -8, .84]];
   const bits = SPOTS.map(([sx, sy, turn, k], i) => {
-    const img = layer.appendChild(Object.assign(new Image(), { src: `site/art/bit-${i}.svg?v=2`, alt: '', draggable: false }));
+    const img = layer.appendChild(Object.assign(new Image(), { src: `site/art/bit-${i}.svg?v=3`, alt: '', draggable: false }));
     return { img, i, sx, sy, turn, k, x: 0, y: 0, a: turn, vx: 0, vy: 0, w: 0, free: false, held: null };
   });
 
