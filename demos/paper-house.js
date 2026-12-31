@@ -13,7 +13,7 @@ export const HOUSE_LINKS = [
 ];
 
 export function threadHousePins(rect, viewportWidth, scroll = 0) {
-  const size = Math.min(350, Math.max(160, rect.width - 30));
+  const size = Math.min(globalThis.HOUSE_SIZE || 350, Math.max(160, rect.width - 30));
   const height = size * .94;
   const left = rect.left + (rect.width - size) / 2;
   const top = rect.top + scroll + (rect.height - height) / 2 + 12;

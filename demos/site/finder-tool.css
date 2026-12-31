@@ -1,0 +1,49 @@
+/* v18's redesign of the Content Finder demo: a maroon header with one big search, albums as tabs,
+   and a gallery with a few pictures shown large. index.html links it into the demo's frame and adds
+   the "Dates" button and the search tip, so the demo on the live page keeps its own look. */
+:root{--line:#8c1d4022;--accent:#8c1d40;--cream:#fbf4ea}
+body{background:var(--cream)}
+.app{display:flex;flex-direction:column}
+.top{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:18px 22px 14px;background:linear-gradient(120deg,#5a0f2c,#8c1d40 55%,#a8324f);color:#fff}
+.search{flex:1 1 320px;height:52px;border:2px solid transparent;border-radius:999px;box-shadow:0 8px 22px -10px #0007;padding:0 20px}
+.search svg{width:19px;height:19px;color:var(--accent)}
+.search input{font-size:17px}
+.search:focus-within{border-color:#ffc627;box-shadow:0 0 0 4px #ffc62755}
+.count{font:700 12.5px var(--sans);color:#ffe29a}
+.reset,.datebtn{flex:none;padding:8px 16px;font:600 13px var(--sans);color:#fff;background:#ffffff1f;border:1px solid #ffffff4d;border-radius:999px;cursor:pointer}
+.reset:hover,.datebtn:hover,.datebtn[aria-pressed=true]{background:#ffc627;border-color:#ffc627;color:#3b0a1d}
+.tip{flex:0 0 100%;margin:0;padding-left:8px;font:500 13.5px var(--sans);color:#ffffffd9}
+.tip button{margin:0 2px;padding:2px 12px;font:700 13px var(--sans);color:#3b0a1d;background:#ffc627;border:0;border-radius:999px;cursor:pointer}
+.tip button:hover{background:#fff}
+.date-filters{flex:none;padding:10px 22px;background:#f4e3d6;color:#6d2a3f}
+.app:not(.show-dates) .date-filters{display:none}
+.date-filters>span,.date-filters>button{display:none}
+.date-filters input{border-radius:999px;padding:6px 12px}
+.suggest{flex:none;order:1;padding:12px 22px 0}
+.suggest small{display:none}
+.suggest button{border:0;background:#fff;box-shadow:0 2px 6px #8c1d401c;padding:5px 14px}
+.suggest button:hover,.suggest button.is-on{background:var(--accent);color:#fff}
+.desk{flex:none;flex-direction:row;justify-content:flex-start;gap:10px;padding:14px 22px 2px;background:none;border:0}
+.desk-label,.folder-meta,.hint,.empty-sub{display:none}
+.folder{display:flex;align-items:center;gap:9px;width:auto;padding:6px 16px 6px 10px;background:#fff;border-radius:999px;box-shadow:0 3px 10px #8c1d401a;border:2px solid transparent}
+.folder:hover{background:#fff;border-color:var(--c)}
+.folder-art{width:30px;height:25px}
+.folder.is-done{opacity:1;background:var(--c);color:#fff}
+.folder.is-done .f-front,.folder.is-done .f-back{filter:brightness(1.35)}
+.library{order:2;flex:1;min-height:0;padding:12px 22px 22px}
+.grid{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:104px;grid-auto-flow:dense;gap:8px}
+.tile{aspect-ratio:auto;border-radius:14px}
+.tile:nth-child(9n+1),.tile:nth-child(9n+6){grid-column:span 2;grid-row:span 2}
+.tile.has-img .tile-ph{display:block;inset:auto 0 0 0;padding:18px 10px 7px;text-align:left;font-size:11.5px;background:linear-gradient(#0000,#000000b3);opacity:0;transition:opacity .2s;z-index:1}
+.tile.has-img:hover .tile-ph,.tile.has-img:focus-visible .tile-ph{opacity:1}
+.empty{inset:14px 22px 22px;border:2px dashed #d9a62b;border-radius:22px;background:radial-gradient(circle at 50% 35%,#fff,#fdeccb);gap:12px}
+.empty svg{width:70px;height:70px}
+.empty-title{font-size:20px}
+.library.is-target .empty{border-color:transparent}
+.status{position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:6;height:36px;width:max-content;max-width:92%;border:0;border-radius:999px;background:#2a0915ee;color:#f7dbe2;box-shadow:0 10px 24px -10px #000a;opacity:0;pointer-events:none;transition:opacity .3s}
+.status.is-busy{opacity:1}
+.status-text b{color:#fff}
+.status-tags{display:none!important}
+.library{order:4}.desk{order:2}.suggest{order:3}.date-filters{order:1}
+@media(max-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:84px}}
+@media(max-width:560px){.top{padding:12px}.search{flex:0 0 100%;height:44px}.search input{font-size:14px}.desk{justify-content:center;gap:6px;padding:10px 8px 0}.folder{padding:5px 9px 5px 6px}.folder-name{font-size:11.5px}.library{padding:10px 12px 14px}}

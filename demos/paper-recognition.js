@@ -402,7 +402,58 @@ function recognizeButton(strokes, bounds) {
     if (covered(base,cap,false) && covered(cap,base,true))
       return {kind:'drawing',name:'button',bounds,baseBounds:f,capBounds:c};
   }
-  return silhouette();
+  return looseButton(strokes,bounds) ?? silhouette();
+}
+
+// Quick hand-drawn buttons: a base with a slanted end or a tilted top, a plunger drawn as
+// a U with a rounded shoulder, corners that stop short. Each side only has to be roughly
+// there; most corners still have to be reached, which a round head on a box doesn't do.
+function looseButton(strokes, bounds) {
+  if (strokes.length < 2) return null;
+  const box = group => {
+    const b = inkBounds(group), small = b && Math.min(b.width,b.height);
+    if (!b || small < 14 || Math.max(b.width,b.height)/small > 12) return null;
+    const points = resample(group, 128);
+    if (!points) return null;
+    const corners = [{x:b.left,y:b.top},{x:b.right,y:b.top},{x:b.right,y:b.bottom},{x:b.left,y:b.bottom}];
+    const near = corners.map(p => Math.min(...points.map(q => distance(p,q))) / small);
+    const tolerance = Math.max(8, small*.36);
+    const sides = corners.map((p,i) => [p,corners[(i+1)%4]]);
+    const stray = points.reduce((sum,p) => sum+Math.min(...sides.map(([a,c]) => toSegment(p,a,c))),0)/points.length;
+    return { b, points, sides, near, tolerance, stray: stray/small };
+  };
+  const has = (rect, side, ink) => {
+    const [a,c] = rect.sides[side];
+    let hits = 0;
+    for (let i=0;i<10;i++) {
+      const t=(i+.5)/10, p={x:a.x+(c.x-a.x)*t,y:a.y+(c.y-a.y)*t};
+      if (ink.some(q => distance(p,q) < rect.tolerance)) hits++;
+    }
+    return hits >= 7;
+  };
+  for (let mask=1;mask<(1<<strokes.length)-1;mask++) {
+    const first=[],second=[];
+    strokes.forEach((s,i) => ((mask & (1<<i)) ? first : second).push(s));
+    const cap=box(first), base=box(second);
+    if (!cap || !base) continue;
+    const c=cap.b, f=base.b, rise=f.top-c.top;
+    if (rise < 16 || c.width < f.width*.18 || c.width > f.width*.8 || c.height > f.height*2.5 ||
+        c.left < f.left+f.width*.02 || c.right > f.right-f.width*.02 ||
+        Math.abs(c.bottom-f.top) > Math.min(c.height,f.height)*.45) continue;
+    if (cap.stray > .14 || base.stray > .16) continue;
+    if (base.near.filter(n => n < .18).length < 2 || Math.max(...base.near) > .5) continue;
+    // the plunger's two top corners, and its three outer sides
+    if (Math.max(cap.near[0],cap.near[1]) > .2 || ![0,1,3].every(i => has(cap,i,cap.points))) continue;
+    const all=[...base.points,...cap.points];
+    if (![0,1,2,3].every(i => has(base,i,all))) continue;
+    return {kind:'drawing',name:'button',bounds,baseBounds:f,capBounds:c};
+  }
+  return null;
+}
+// An infinity sign crosses over itself in the middle. A box that the fit missed doesn't.
+function crossesMiddle(strokes, b) {
+  const cx=(b.left+b.right)/2, cy=(b.top+b.bottom)/2;
+  return (resample(strokes,96) ?? []).some(p => Math.abs(p.x-cx) < b.width*.16 && Math.abs(p.y-cy) < b.height*.26);
 }
 export function recognizeDrawing(strokes) {
   const b = inkBounds(strokes);
@@ -417,6 +468,7 @@ export function recognizeDrawing(strokes) {
     best.set(t.name, Math.min(best.get(t.name) ?? Infinity, cloudMatch(input, t.cloud) * DRAWING_MATCH / t.match));
   if (!best.size) return null;
   const [first, second = [null, Infinity]] = [...best].sort((x, y) => x[1] - y[1]);
+  if (first[0] === 'infinity' && !crossesMiddle(strokes,b)) return Math.min(b.width,b.height) >= 14 ? {kind:'rectangle',bounds:b} : null;
   return first[1] < DRAWING_MATCH && second[1] - first[1] > DRAWING_MARGIN ? { kind: 'drawing', name: first[0], bounds: b } : null;
 }
 

@@ -32,6 +32,7 @@ const GRAVITY = 1400;  // px/s², for falls and launches
 // The slingshot ride home: fast off the band, easing up, then dropping onto the string.
 const flingPoint = (a, b, t) => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, 1 - (1 - t) ** 2.2) - Math.sin(Math.PI * t) * 60 });
 const STORE = 'paper-guide';
+const SIZE = globalThis.STICK_SCALE || 1; // a page may draw him larger; his bubbles keep their size
 const saved = () => { try { return localStorage.getItem(STORE); } catch { return null; } };
 const save = value => { try { localStorage.setItem(STORE, value); } catch { /* private mode */ } };
 
@@ -661,8 +662,10 @@ export function createGuide(api) {
   const free = () => !(phone || buttonScene || tour.on || held || air || jump || wallPause || finale || document.hidden || at === 'air' || heroic());
   let awaySince = null, stillSince = 0, restFor = 3 / WALK_FREQUENCY;
   function roam(wander = false) {
-    if (!introComplete || document.hidden || tour.on || held) { awaySince = null; return; }
+    // A page with hats has no other figures on it, so there he follows even before he is clicked.
+    if ((!introComplete && !globalThis.STICK_HATS) || document.hidden || tour.on || held) { awaySince = null; return; }
     const here = readable(body.y);
+    if (!introComplete && here) return; // until then he only keeps up; no strolling off
     if (here) awaySince = null;
     else awaySince ??= performance.now();
     if (!free()) return;
@@ -727,6 +730,15 @@ export function createGuide(api) {
   function newPlatform(y = scrollY + innerHeight * .58) {
     const w = api.width(), half = 34;
     let x = Math.max(70, Math.min(w - 130, body.x));
+    // A page can fence things off (window.STICK_AVOID = 'selector'): he never puts his ledge on them.
+    // Lines the visitor draws or ties are theirs to place, so those still hold him anywhere.
+    for (const el of globalThis.STICK_AVOID ? document.querySelectorAll(globalThis.STICK_AVOID) : []) {
+      const r = el.getBoundingClientRect(), l = r.left + scrollX, t = r.top + scrollY;
+      if (!r.width || x + half < l || x - half > l + r.width || y < t - 4 || y - 90 > t + r.height) continue;
+      if (l - half - 8 >= half + 6) x = l - half - 8;
+      else if (l + r.width + half + 8 <= rightBoundary() - half) x = l + r.width + half + 8;
+      else y = t - 6 > scrollY + 100 ? t - 6 : t + r.height + 96; // no margin beside it: above, or below
+    }
     for (const f of frames) {
       if (!f || x < f.l - half - 10 || x > f.r + half + 10 || y < f.t - 40 || y > f.b + 40) continue;
       x = f.l - half - 24 >= 40 ? f.l - half - 24 : f.r + half + 24;
@@ -1174,7 +1186,65 @@ export function createGuide(api) {
   });
   const hitHead = document.createElementNS(svgNS, 'circle');
   hitHead.setAttribute('r', '5.5'); hitHead.classList.add('paper-guide-head'); hitFigure.append(hitHead);
-  let renderedPose = null;
+  // Hats, for a page that asks for them (window.STICK_HATS = { sectionId: svgGroupId }). Each is the
+  // hat drawn in that group, taken off its figure. Changing sections, he reaches behind his back to
+  // put one away and pull the next one out.
+  const HAT_HEAD = { x: 60, y: 52, r: 17 }; // where the head sits in those drawings
+  const hats = new Map();
+  function hatFor(y) {
+    for (const [section, group] of Object.entries(globalThis.STICK_HATS || {})) {
+      const box = document.getElementById(section)?.getBoundingClientRect();
+      if (!box || y - 20 < box.top + scrollY || y - 20 >= box.bottom + scrollY) continue;
+      if (!hats.has(group)) hats.set(group, [...document.querySelectorAll(`#${group} > *`)].slice(3)
+        .filter(el => el.getBBox().y < 46) // the hat, not what's in his hand
+        .map(el => {
+          const shape = el.tagName === 'circle' ? new Path2D() : new Path2D(el.getAttribute('d'));
+          if (el.tagName === 'circle') shape.arc(+el.getAttribute('cx'), +el.getAttribute('cy'), +el.getAttribute('r'), 0, Math.PI * 2);
+          return { shape, fill: el.getAttribute('fill'), stroke: el.getAttribute('stroke') || '#1b1a1f', width: +el.getAttribute('stroke-width') || 4 };
+        }));
+      return group;
+    }
+    return null;
+  }
+  let worn = null, swap = null; // swap: { out: true to put away, false to pull out, t: start }
+  const SWAP = .75;             // seconds for each half
+  const ease = t => t * t * (3 - 2 * t), between = (a, b, t) => ({ x: a.x + (b.x - a.x) * ease(t), y: a.y + (b.y - a.y) * ease(t) });
+  // Works out this frame's hat: moves the far arm when he is swapping, and says where to draw what.
+  function dressUp(pose, calm) {
+    const want = hatFor(body.y);
+    if (api.reduced.matches) { worn = want; swap = null; }
+    if (!swap && want !== worn && calm) swap = { out: !!worn, t: clock };
+    if (swap && clock - swap.t >= SWAP) {
+      if (swap.out) { worn = null; swap = want ? { out: false, t: clock } : null; } else swap = null;
+    }
+    if (swap && !swap.out && !worn) worn = want;
+    const head = { x: pose.head.x, y: pose.head.y };
+    if (!swap) return worn && { group: worn, at: head, size: 1 };
+    api.wake(.2);
+    const t = (clock - swap.t) / SWAP, arm = pose.arms[1], rest = arm.end;
+    const behind = { x: pose.hip.x - facing * 9, y: pose.hip.y - 3 }, top = { x: head.x - facing * 3, y: head.y - 5 };
+    // out: hand to the hat, carry it behind, come back empty. in: the same, backwards.
+    const k = swap.out ? t : 1 - t;
+    const hand = k < .3 ? between(rest, top, k / .3) : k < .75 ? between(top, behind, (k - .3) / .45) : between(behind, rest, (k - .75) / .25);
+    pose.arms[1] = { root: { ...pose.shoulder }, end: hand,
+      joint: { x: (pose.shoulder.x + hand.x) / 2 - facing * 5, y: (pose.shoulder.y + hand.y) / 2 + 3 } };
+    if (!worn || k >= .75) return null;
+    if (k < .3) return { group: worn, at: head, size: 1 };
+    const c = (k - .3) / .45;
+    return { group: worn, at: between(head, { x: behind.x, y: behind.y + 3 }, c), size: 1 - .65 * ease(c), tucked: c > .5 };
+  }
+  function drawHat(ctx, hat) {
+    const k = 4.3 / HAT_HEAD.r * hat.size;
+    ctx.save(); ctx.translate(hat.at.x, hat.at.y); ctx.scale(k, k); ctx.translate(-HAT_HEAD.x, -HAT_HEAD.y);
+    for (const part of hats.get(hat.group)) {
+      if (part.fill && part.fill !== 'none') { ctx.fillStyle = part.fill; ctx.fill(part.shape); }
+      ctx.strokeStyle = part.stroke; ctx.lineWidth = part.width; ctx.stroke(part.shape);
+    }
+    ctx.restore();
+  }
+  let renderedPose = null, anchor = { x: 0, y: 0 }; // the point he is enlarged around
+  const unscaled = (x, y) => ({ x: anchor.x + (x - anchor.x) / SIZE, y: anchor.y + (y - anchor.y) / SIZE });
+  const scaled = p => ({ x: anchor.x + (p.x - anchor.x) * SIZE, y: anchor.y + (p.y - anchor.y) * SIZE });
   const tipBox = make('div', 'paper-tip', document.body);
   tipBox.hidden = true; tipBox.dataset.paperInteractive = ''; tipBox.setAttribute('role', 'status');
   let tipFor = null;
@@ -1435,7 +1505,7 @@ export function createGuide(api) {
   let erasedAt = -Infinity, erasedCount = 0;
   function erasedOn(e) {
     if (api.tool() !== 'eraser' || !(e.buttons & 1) || !renderedPose || tour.on || held) return false;
-    if (!hitGrab(renderedPose, { x: e.clientX, y: e.clientY + scrollY }, 9)) return false;
+    if (!hitGrab(renderedPose, unscaled(e.clientX, e.clientY + scrollY), 9)) return false;
     if (performance.now() - erasedAt > 3500) {
       erasedAt = performance.now(); hop();
       say('erased', ERASED[erasedCount++ % ERASED.length]); hushLater('erased', 3000);
@@ -1448,12 +1518,12 @@ export function createGuide(api) {
     if (buttonScene || e.button !== 0 || tour.on || heroic() || !e.target.dataset.grabPart) return;
     // Wide hit strokes can overlap on this tiny figure. Pick the nearest real
     // bone rather than whichever transparent SVG path happens to be on top.
-    const grip = hitGrab(renderedPose, { x: e.clientX, y: e.clientY + scrollY }, 7);
+    const grip = hitGrab(renderedPose, unscaled(e.clientX, e.clientY + scrollY), 7);
     if (!grip) return;
     e.preventDefault(); dragged = false;
     // Snapshot the visible pose before he can take another walking step.
     lift = { id: e.pointerId, x: e.clientX, y: e.clientY, clientY: e.clientY,
-      grip, pose: structuredClone(renderedPose), offsetX: grip.point.x - e.clientX, offsetY: grip.point.y - e.clientY - scrollY };
+      grip, pose: structuredClone(renderedPose), offsetX: scaled(grip.point).x - e.clientX, offsetY: scaled(grip.point).y - e.clientY - scrollY };
     spotButton.setPointerCapture(e.pointerId);
   });
   spotButton.addEventListener('pointermove', e => {
@@ -1594,18 +1664,25 @@ export function createGuide(api) {
       else xf = null;
       drawn = { pose, key, x: shown.x, y: shown.y };
     } else drawn = null;
+    let hat = null;
+    if (pose && globalThis.STICK_HATS && !toolShow) {
+      pose = { ...pose, arms: [...pose.arms] };
+      hat = dressUp(pose, mode === 'rope' && crawl < .3 && !jump);
+    }
     if (toolShow) ctx = toolShow.context(pose);
     // Before he is clicked the invitation rides above his head while he walks or stands, and
     // steps aside whenever he is lifted, falling, jumping or flying.
     if (!introduced && invited && !tour.on) {
       const calm = mode === 'rope' || mode === 'wave' || mode === 'phone';
-      if (calm && bubble.hidden) say('welcome', 'Welcome to Max’s portfolio! Make yourself at home. Click me to learn more about the page.');
-      else if (!calm && bubbleKey === 'welcome') hush();
+      if (calm && bubble.hidden && !(globalThis.STICK_HATS && at !== 'home')) say('welcome', 'Welcome to Max’s portfolio! Make yourself at home. Click me to learn more about the page.');
+      else if ((!calm || (globalThis.STICK_HATS && at !== 'home')) && bubbleKey === 'welcome') hush();
     }
+    anchor = held?.pointer ? { ...held.pointer } : { x: shown.x, y: shown.y };
     updateHitFigure(pose, shown);
     placeUi(shown.x, shown.y);
     if (!pose || !inView(shown.y - (jump?.flight ? 100 : 0), shown.y, 60)) return;
     ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.translate(anchor.x, anchor.y); ctx.scale(SIZE, SIZE); ctx.translate(-anchor.x, -anchor.y);
     // All in black ink; the far limbs are only a touch thinner.
     const limb = (l, back) => {
       ctx.strokeStyle = INK; ctx.lineWidth = back ? 1.45 : 1.7;
@@ -1630,11 +1707,13 @@ export function createGuide(api) {
     if (cape?.state === 'fly') drawWhoosh(ctx, shown, cape.heading, Math.sin(Math.PI * Math.min(1, cape.t / cape.dur)));
     const look = capeLook();
     if (look) drawCape(ctx, pose, { facing, clock, ...look });
+    if (hat?.tucked) drawHat(ctx, hat); // going behind his back
     limb(pose.legs[1], true); limb(pose.arms[1], true);
     ctx.strokeStyle = INK; ctx.lineWidth = 1.7;
     ctx.beginPath(); ctx.moveTo(pose.hip.x, pose.hip.y); ctx.lineTo(pose.shoulder.x, pose.shoulder.y); ctx.stroke();
     ctx.beginPath(); ctx.arc(pose.head.x, pose.head.y, 4.3 * (toolShow?.scale ?? 1), 0, Math.PI * 2); ctx.stroke();
     limb(pose.legs[0], false); limb(pose.arms[0], false);
+    if (hat && !hat.tucked) { drawHat(ctx, hat); ctx.strokeStyle = INK; }
     if (phone) {
       const hand = pose.arms[0].end;
       ctx.save(); ctx.translate(hand.x, hand.y - 3); ctx.rotate(facing * .2);
@@ -1689,7 +1768,8 @@ export function createGuide(api) {
   }
   function placeUi(x, y) {
     ui = { x, y };
-    setStyle(spotButton, 'transform', `translate(${x - 17}px,${y - 46}px)`);
+    setStyle(spotButton, 'transformOrigin', '17px 46px');
+    setStyle(spotButton, 'transform', `translate(${x - 17}px,${y - 46}px) scale(${SIZE})`);
     if (bubble.hidden) return;
     const { w, h } = bubbleSize;
     bubble.classList.toggle('is-tools', !!toolShow);
@@ -1705,7 +1785,7 @@ export function createGuide(api) {
     setStyle(tail, 'top', '');
     // Share his page-space head position instead of reacting to viewport edges or
     // demo bounds. Scrolling then moves both together without flipping or lagging.
-    const head = renderedPose?.head || { x, y: y - 36 };
+    const head = scaled(renderedPose?.head || { x, y: y - 36 });
     const left = Math.max(12, Math.min(document.documentElement.clientWidth - w - 12, head.x - w / 2));
     const top = head.y - h - 22;
     bubble.classList.remove('is-below');
