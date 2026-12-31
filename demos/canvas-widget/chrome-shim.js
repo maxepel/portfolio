@@ -57,6 +57,6 @@
   // This is a demo: links to Canvas pages do nothing instead of navigating the visitor away.
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href]');
-    if (a) e.preventDefault();
+    if (a && a.id !== 'tutoring-link') e.preventDefault(); // tutoring is a real page
   }, true);
 })();
